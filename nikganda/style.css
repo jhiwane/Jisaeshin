@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #0b1121; /* Latar belakang biru tua untuk salju */
+            color: #e2e8f0;
+            min-height: 100vh; /* Memastikan body minimal setinggi viewport */
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* Kelas untuk animasi meluncur dari bawah */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in-up {
+            animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+        }
+
+        /* Styling untuk canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Styling tambahan untuk elemen di atas canvas */
+        .container {
+            max-width: 1024px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid rgba(75, 85, 99, 0.8);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: rgba(31, 41, 55, 0.7);
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(75, 85, 99, 0.8);
+        }
+        #duplicateKeysList li {
+            padding: 12px;
+            border-bottom: 1px solid rgba(75, 85, 99, 0.8);
+            transition: background-color 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #duplicateKeysList li span {
+            cursor: pointer;
+            padding: 8px;
+            flex-grow: 1;
+            border-radius: 0.25rem;
+        }
+        #duplicateKeysList li span:hover {
+            background-color: rgba(75, 85, 99, 0.3);
+        }
+        #duplicateKeysList li.active span {
+            background-color: rgba(75, 85, 99, 0.5);
+            font-weight: bold;
+        }
+        .editable {
+            outline: 2px solid #3b82f6;
+            border-radius: 4px;
+            padding: 2px;
+        }
+        .invalid-row {
+            background-color: rgba(127, 29, 29, 0.4);
+            color: #fef2f2;
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #1f2937;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }

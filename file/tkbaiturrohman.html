@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK BAITURROHMAN</title>
+    
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins for a friendly and modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        /* Custom styles to apply the Poppins font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            /* Mencegah scrollbar horizontal yang tidak diinginkan */
+            overflow-x: hidden; 
+            /* Sembunyikan body saat loading untuk tampilan awal bersih */
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Original green gradient text styles */
+        .gradient-text {
+            background: linear-gradient(to right, #10B981, #059669);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        /* Wave Zoom Animation */
+        .animated-logo {
+            animation: wave-zoom 4s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes wave-zoom {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Text shadow for hero title and subtitle */
+        #hero h1, #hero p {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Custom animation for hero section elements */
+        .hero-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        /* Hide scrollbar for admin panel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Styles for the About Us Image Slider */
+        .about-slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .about-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .about-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Fade animation */
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        /* Running Text (Marquee) Styles */
+        .running-text-container {
+            background-color: #10B981;
+            color: white;
+            padding: 0.5rem 0;
+            overflow: hidden; /* Pastikan kontainer menyembunyikan overflow */
+            white-space: nowrap;
+        }
+
+        .running-text-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Sesuaikan keyframe animasi marquee agar dimulai dari luar layar di kanan */
+        @keyframes marquee {
+            0%   { transform: translateX(100%); } /* Mulai dari luar layar di kanan */
+            100% { transform: translateX(-100%); } /* Bergerak ke kiri melewati seluruh lebar elemen */
+        }
+
+        /* Gallery and Lightbox Styles */
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .lightbox-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .lightbox-container {
+             position: relative;
+             max-width: 900px; /* Wider for comments */
+             width: 95%;
+        }
+        .lightbox-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .lightbox-main {
+            display: flex;
+            flex-direction: column;
+            /* md:flex-direction: row; - This is a Tailwind class, apply directly in HTML */
+            gap: 1rem;
+            overflow-y: auto;
+        }
+        .lightbox-media {
+            width: 100%;
+            /* md:w-7/12; - This is a Tailwind class, apply directly in HTML */
+            text-align: center;
+        }
+        .lightbox-media img {
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            display: inline-block;
+            border-radius: 0.5rem;
+        }
+        .lightbox-media iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 0.5rem;
+        }
+        .lightbox-info {
+            width: 100%;
+            /* md:w-5/12; - This is a Tailwind class, apply directly in HTML */
+            display: flex;
+            flex-direction: column;
+        }
+        .lightbox-details {
+             padding-top: 1rem;
+             text-align: left;
+             flex-shrink: 0;
+        }
+        .lightbox-comments-section {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem; /* For scrollbar */
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -0.75rem;
+            right: -0.75rem;
+            background: white;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px (0,0,0,0.1);
+            z-index: 101;
+        }
+
+        /* Program Video Modal Styles */
+        .program-video-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .program-video-modal-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .program-video-modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            width: 95%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .program-video-modal-close {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: white;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10; /* Ensure it's above content */
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .video-card {
+            background-color: #f0fdf4; /* Emerald-50 */
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+        .video-card-title {
+            padding: 0.75rem;
+            font-weight: 600;
+            color: #10B981; /* Emerald-600 */
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation Bar -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo Utama -->
+                <a href="#" id="main-logo" class="text-2xl font-bold gradient-text animated-logo">
+                    TK BAITURROHMAN
+                </a>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#hero" class="text-gray-600 hover:text-emerald-600 transition duration-300">Beranda</a>
+                    <a href="#tentang" class="text-gray-600 hover:text-emerald-600 transition duration-300">Tentang Kami</a>
+                    <a href="#profil" class="text-gray-600 hover:text-emerald-600 transition duration-300">Profil</a>
+                    <a href="#program" class="text-gray-600 hover:text-emerald-600 transition duration-300">Program</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-emerald-600 transition duration-300">Galeri</a>
+                    <a href="#" id="biodata-siswa-link" class="text-gray-600 hover:text-emerald-600 transition duration-300">Siswa</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-emerald-600 transition duration-300">Kontak</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <a href="#hero" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Beranda</a>
+                <a href="#tentang" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Tentang Kami</a>
+                <a href="#profil" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Profil</a>
+                <a href="#program" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Program</a>
+                <a href="#galeri" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Galeri</a>
+                <a href="#" id="biodata-siswa-link-mobile" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Siswa</a>
+                <a href="#kontak" class="block py-2 px-4 text-sm text-gray-600 hover:bg-emerald-50 rounded-lg">Kontak</a>
+                <a href="#pendaftaran-awal" class="block mt-2 text-center bg-emerald-500 text-white px-6 py-2 rounded-full hover:bg-emerald-600 transition duration-300 shadow-lg">Daftar Sekarang</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Running Text Section -->
+    <div id="running-text-container" class="running-text-container">
+        <div id="running-text-content" class="running-text-content">
+            <!-- Teks berjalan akan dimuat di sini dari Firebase -->
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('');">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="relative z-10 text-center text-white px-6">
+                <h1 data-aos="fade-down" id="hero-title" class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                    <!-- Judul hero akan dimuat di sini dari Firebase -->
+                </h1>
+                <p data-aos="fade-up" data-aos-delay="200" id="hero-subtitle" class="text-lg md:text-xl max-w-3xl mx-auto mb-8">
+                    <!-- Subjudul hero akan dimuat di sini dari Firebase -->
+                </p>
+                <a data-aos="zoom-in" data-aos-delay="400" href="#pendaftaran-awal" class="bg-white text-emerald-600 font-bold px-8 py-3 rounded-full hover:bg-gray-200 transition duration-300 transform hover:scale-105">
+                    Daftar Disini
+                </a>
+            </div>
+            <div class="absolute bottom-10 w-full text-center z-10">
+                <a href="#tentang" class="inline-block animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Tentang Kami Section -->
+        <section id="tentang" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 id="about-title" class="text-3xl md:text-4xl font-bold text-gray-800">
+                        <!-- Judul Tentang Kami akan dimuat di sini dari Firebase -->
+                    </h2>
+                    <p id="about-subtitle" class="text-gray-600 mt-2 max-w-2xl mx-auto">
+                        <!-- Subjudul Tentang Kami akan dimuat di sini dari Firebase -->
+                    </p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center -mx-4">
+                    <div class="w-full md:w-1/2 px-4 mb-8 md:mb-0" data-aos="fade-right">
+                        <div id="about-slider" class="about-slider-container">
+                                 <!-- Slide gambar akan diinjeksikan di sini oleh JavaScript -->
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 px-4" data-aos="fade-left" data-aos-delay="200">
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 id="feature-1-title" class="text-xl font-bold">
+                                        <!-- Judul Fitur 1 akan dimuat di sini dari Firebase -->
+                                    </h3>
+                                    <p id="feature-1-desc" class="text-gray-600 mt-1">
+                                        <!-- Deskripsi Fitur 1 akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197M15 21a6 6 0 006-5.197M15 15a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 id="feature-2-title" class="text-xl font-bold">
+                                        <!-- Judul Fitur 2 akan dimuat di sini dari Firebase -->
+                                    </h3>
+                                    <p id="feature-2-desc" class="text-gray-600 mt-1">
+                                        <!-- Deskripsi Fitur 2 akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 id="feature-3-title" class="text-xl font-bold">
+                                        <!-- Judul Fitur 3 akan dimuat di sini dari Firebase -->
+                                    </h3>
+                                    <p id="feature-3-desc" class="text-gray-600 mt-1">
+                                        <!-- Deskripsi Fitur 3 akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profil" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 id="profile-title" class="text-3xl md:text-4xl font-bold text-gray-800">
+                        <!-- Judul Profil akan dimuat di sini dari Firebase -->
+                    </h2>
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+                    <div id="profile-media-container" class="w-full lg:w-5/12" data-aos="fade-right">
+                        <img id="profile-image" src="" alt="Foto Profil" class="rounded-lg shadow-lg mb-6 w-full h-auto object-cover">
+                        <div id="profile-video-container" class="aspect-w-16 aspect-h-9">
+                            <!-- YouTube Iframe akan diinjeksikan di sini -->
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-7/12" data-aos="fade-left" data-aos-delay="200">
+                        <p id="profile-text" class="text-gray-600 leading-relaxed text-lg">
+                            <!-- Teks profil akan dimuat di sini dari Firebase -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Unggulan Section -->
+        <section id="program" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 id="program-title" class="text-3xl md:text-4xl font-bold text-gray-800">
+                        <!-- Judul Program akan dimuat di sini dari Firebase -->
+                    </h2>
+                    <p id="program-subtitle" class="text-gray-600 mt-2 max-w-2xl mx-auto">
+                        <!-- Subjudul Program akan dimuat di sini dari Firebase -->
+                    </p>
+                </div>
+                <div id="program-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Kartu program akan digenerasi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Section -->
+        <section id="galeri" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Momen Ceria di Sekolah</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Lihatlah berbagai aktivitas seru dan kreatif anak-anak di TK Baiturrohman.</p>
+                </div>
+                <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Item galeri akan digenerasi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kontak Section -->
+        <section id="kontak" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Hubungi Kami</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Kami siap menjawab pertanyaan Anda seputar pendaftaran dan program kami.</p>
+                </div>
+                <div class="flex flex-wrap -mx-4">
+                    <div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0" data-aos="fade-right">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg h-full">
+                            <h3 class="text-2xl font-bold mb-6">Informasi Kontak</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                                    </div>
+                                    <p id="contact-address" class="ml-4 text-gray-700">
+                                        <!-- Alamat akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.76a11.034 11.034 0 006.364 6.364l.76-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+                                    </div>
+                                    <p id="contact-phone" class="ml-4 text-gray-700">
+                                        <!-- Telepon akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>
+                                    </div>
+                                    <p id="contact-email" class="ml-4 text-gray-700">
+                                        <!-- Email akan dimuat di sini dari Firebase -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 px-4" data-aos="fade-left" data-aos-delay="200">
+                        <div class="rounded-2xl shadow-lg overflow-hidden h-full">
+                            <!-- Google Maps Embed Link -->
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15849.23192451016!2d110.713848!3d-6.6988975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70dffdf8c9501b%3A0xa0ec339baa98c01e!2sTK%20BAITURROHMAN%20Pulodarat!5e0!3m2!1sen!2sid!4v${new Date().getTime()}!5m2!1sen!2sid" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="min-h-[300px]">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Early Registration Form Section -->
+        <section id="pendaftaran-awal" class="py-20 bg-emerald-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Daftar Cepat & Mudah</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Isi formulir singkat di bawah ini untuk memulai proses pendaftaran putra-putri Anda.</p>
+                </div>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <form id="registration-form">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="child-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap Anak</label>
+                                <input type="text" name="child-name" id="child-name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label for="birth-info" class="block text-sm font-medium text-gray-700 mb-1">Tempat, Tanggal Lahir</label>
+                                <input type="text" name="birth-info" id="birth-info" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" placeholder="Contoh: Jepara, 17 Agustus 2020">
+                            </div>
+                            <div>
+                                <label for="parent-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Orang Tua/Wali</label>
+                                <input type="text" name="parent-name" id="parent-name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label for="whatsapp" class="block text-sm font-medium text-gray-700 mb-1">Nomor WhatsApp Aktif</label>
+                                <input type="tel" name="whatsapp" id="whatsapp" required placeholder="Contoh: 081234567890" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Alamat Rumah</label>
+                                <textarea name="address" id="address" rows="3" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-emerald-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-emerald-600 transition duration-300 transform hover:scale-105 shadow-lg">
+                                    Kirim Pendaftaran
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <p class="text-center text-xs text-gray-500 mt-6">
+                        Tim kami akan segera menghubungi Anda melalui WhatsApp untuk memberikan informasi selanjutnya.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">TK BAITURROHMAN</h3>
+                    <p id="footer-tagline" class="text-gray-400">
+                        <!-- Slogan footer akan dimuat di sini dari Firebase -->
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Tautan Cepat</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#tentang" class="text-gray-400 hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#program" class="text-gray-400 hover:text-white">Program</a></li>
+                        <li><a href="#galeri" class="text-gray-400 hover:text-white">Galeri</a></li>
+                        <li><a href="#pendaftaran-awal" class="text-gray-400 hover:text-white">Pendaftaran</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Ikuti Kami</h3>
+                    <div id="social-icons-container" class="flex space-x-4">
+                        <!-- Ikon Sosial akan diinjeksikan di sini oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p id="copyright-text">© <span id="year"></span> TK Baiturrohman. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="hidden lightbox">
+        <div id="lightbox-bg" class="lightbox-bg"></div>
+        <div class="lightbox-container">
+             <button id="lightbox-close" class="lightbox-close">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div class="lightbox-content">
+                <div id="lightbox-main" class="lightbox-main md:flex-row">
+                    <div id="lightbox-media" class="lightbox-media md:w-7/12">
+                        <!-- Media (gambar atau iframe) akan diinjeksikan di sini -->
+                    </div>
+                    <div class="lightbox-info md:w-5/12">
+                        <div class="lightbox-details">
+                            <h3 id="lightbox-title" class="text-2xl font-bold mb-2"></h3>
+                            <p id="lightbox-description" class="text-gray-600"></p>
+                        </div>
+                        <hr class="my-4">
+                        <div class="lightbox-comments-section no-scrollbar">
+                            <h4 class="font-bold mb-2">Komentar</h4>
+                            <div id="lightbox-comments-list" class="space-y-3">
+                                <!-- Komentar akan diinjeksikan di sini -->
+                            </div>
+                        </div>
+                        <form id="lightbox-comment-form" class="mt-4 flex-shrink-0">
+                            <input id="comment-name" type="text" placeholder="Nama Anda" class="w-full p-2 border rounded-md mb-2" required>
+                            <textarea id="comment-text" placeholder="Tulis komentar..." rows="2" class="w-full p-2 border rounded-md mb-2" required></textarea>
+                            <button type="submit" class="w-full bg-emerald-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-emerald-600 transition">Kirim Komentar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Biodata Siswa Modal -->
+    <div id="biodata-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 p-4">
+        <div class="bg-white p-6 md:p-8 rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative">
+            <button id="biodata-modal-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6 gradient-text">Biodata Siswa</h2>
+            <div id="biodata-container" class="space-y-8">
+                <!-- Konten biodata akan diinjeksikan di sini -->
+                <p class="text-center text-gray-500">Memuat data siswa...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="image-viewer-modal" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-[110] p-4">
+        <button id="image-viewer-close" class="absolute top-4 right-4 text-white hover:text-gray-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+        <img id="image-viewer-content" src="" alt="Tampilan Penuh" class="max-w-full max-h-full rounded-lg">
+    </div>
+
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-sm">
+            <h2 class="text-2xl font-bold text-center mb-6">Admin Login</h2>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="login-email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="login-password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500" required>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 text-white font-bold py-3 rounded-lg hover:bg-emerald-600 transition">Login</button>
+                <p id="login-error" class="text-red-500 text-sm text-center mt-4 hidden">Email atau Password salah!</p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Admin Panel Backdrop and Container (NEW STRUCTURE) -->
+    <div id="admin-panel-backdrop" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 p-4">
+        <div id="admin-panel-content-wrapper" class="bg-white p-6 rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto relative">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h2 class="text-2xl font-bold gradient-text">Admin Panel</h2>
+                <div class="flex items-center space-x-4">
+                     <button id="logout-button" class="text-sm bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">Logout</button>
+                     <button id="close-admin-panel" class="text-gray-500 hover:text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 overflow-y-auto h-[calc(100%-65px)] no-scrollbar">
+                <form id="admin-content-form" class="space-y-8">
+                    <!-- Cloudinary Settings -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Pengaturan Unggah (Cloudinary)</h3>
+                        <div class="p-4 bg-gray-50 rounded-lg space-y-4">
+                            <p class="text-xs text-gray-500">Isi detail Cloudinary Anda untuk mengaktifkan fitur unggah gambar. Anda bisa mendapatkannya dari dasbor Cloudinary.</p>
+                            <div>
+                                <label for="admin-cloudinary-cloud-name" class="block text-sm font-medium text-gray-700">Cloud Name</label>
+                                <input type="text" id="admin-cloudinary-cloud-name" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                            <div>
+                                <label for="admin-cloudinary-upload-preset" class="block text-sm font-medium text-gray-700">Upload Preset</label>
+                                <input type="text" id="admin-cloudinary-upload-preset" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Running Text Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Teks Berjalan</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-running-text" class="block text-sm font-medium text-gray-700">Teks Pengumuman</label>
+                                <textarea id="admin-running-text" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Section Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Bagian Hero</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-hero-title" class="block text-sm font-medium text-gray-700">Judul</label>
+                                <textarea id="admin-hero-title" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                            <div>
+                                <label for="admin-hero-subtitle" class="block text-sm font-medium text-gray-700">Subjudul</label>
+                                <textarea id="admin-hero-subtitle" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                            <div class="image-upload-group">
+                                <label for="admin-hero-background" class="block text-sm font-medium text-gray-700">URL Gambar Latar Belakang</label>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <input type="text" id="admin-hero-background" class="image-url-input w-full p-2 border rounded-md" placeholder="Tempel URL atau unggah">
+                                    <input type="file" class="hidden file-input" accept="image/*">
+                                    <button type="button" class="upload-btn bg-emerald-500 text-white px-3 py-2 rounded-md hover:bg-emerald-600 transition text-sm whitespace-nowrap">Unggah</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Bagian Profil</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-profile-title" class="block text-sm font-medium text-gray-700">Judul Profil</label>
+                                <input type="text" id="admin-profile-title" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                            <div>
+                                <label for="admin-profile-text" class="block text-sm font-medium text-gray-700">Teks Keterangan</label>
+                                <textarea id="admin-profile-text" rows="5" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                            <div class="image-upload-group">
+                                 <label for="admin-profile-image" class="block text-sm font-medium text-gray-700">URL Foto Profil</label>
+                                 <div class="flex items-center space-x-2 mt-1">
+                                    <input type="text" id="admin-profile-image" class="image-url-input w-full p-2 border rounded-md" placeholder="Tempel URL atau unggah">
+                                    <input type="file" class="hidden file-input" accept="image/*">
+                                    <button type="button" class="upload-btn bg-emerald-500 text-white px-3 py-2 rounded-md hover:bg-emerald-600 transition text-sm whitespace-nowrap">Unggah</button>
+                                </div>
+                            </div>
+                             <div>
+                                <label for="admin-profile-video" class="block text-sm font-medium text-gray-700">ID Video YouTube</label>
+                                <input type="text" id="admin-profile-video" class="mt-1 w-full p-2 border rounded-md" placeholder="Contoh: dQw4w9WgXcQ">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biodata Siswa Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Biodata Siswa</h3>
+                        <div id="admin-biodata-container" class="space-y-6">
+                            <!-- Grup tahun biodata akan diinjeksikan di sini -->
+                        </div>
+                        <button type="button" id="add-year-group-btn" class="mt-4 text-sm bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600 transition">+ Tambah Tahun Ajaran</button>
+                    </div>
+
+                    <!-- About Section Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Tentang Kami</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-about-title" class="block text-sm font-medium text-gray-700">Judul</label>
+                                <textarea id="admin-about-title" rows="2" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                             <div>
+                                <label for="admin-about-subtitle" class="block text-sm font-medium text-gray-700">Subjudul</label>
+                                <textarea id="admin-about-subtitle" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                            
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-2">Galeri Foto 'Tentang Kami'</h4>
+                                <p class="text-xs text-gray-500 mb-4">Masukkan link gambar (URL) atau unggah dari komputer.</p>
+                                <div id="admin-about-slider-images" class="space-y-3">
+                                    <!-- Bidang input dinamis untuk gambar slider akan digenerasi di sini -->
+                                </div>
+                                <button type="button" id="add-slider-image-btn" class="mt-3 text-sm bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600 transition">+ Tambah Foto</button>
+                            </div>
+
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                 <label for="admin-feature-1-title" class="block text-sm font-medium text-gray-700">Judul Fitur 1</label>
+                                 <input type="text" id="admin-feature-1-title" class="mt-1 w-full p-2 border rounded-md">
+                                 <label for="admin-feature-1-desc" class="block text-sm font-medium text-gray-700 mt-2">Deskripsi Fitur 1</label>
+                                 <textarea id="admin-feature-1-desc" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                             <div class="p-4 bg-gray-50 rounded-lg">
+                                 <label for="admin-feature-2-title" class="block text-sm font-medium text-gray-700">Judul Fitur 2</label>
+                                 <input type="text" id="admin-feature-2-title" class="mt-1 w-full p-2 border rounded-md">
+                                 <label for="admin-feature-2-desc" class="block text-sm font-medium text-gray-700 mt-2">Deskripsi Fitur 2</label>
+                                 <textarea id="admin-feature-2-desc" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                             <div class="p-4 bg-gray-50 rounded-lg">
+                                 <label for="admin-feature-3-title" class="block text-sm font-medium text-gray-700">Judul Fitur 3</label>
+                                 <input type="text" id="admin-feature-3-title" class="mt-1 w-full p-2 border rounded-md">
+                                 <label for="admin-feature-3-desc" class="block text-sm font-medium text-gray-700 mt-2">Deskripsi Fitur 3</label>
+                                 <textarea id="admin-feature-3-desc" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Program Section Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Program Unggulan</h3>
+                         <div class="space-y-4">
+                             <div>
+                                <label for="admin-program-title" class="block text-sm font-medium text-gray-700">Judul</label>
+                                <input type="text" id="admin-program-title" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                             <div>
+                                <label for="admin-program-subtitle" class="block text-sm font-medium text-gray-700">Subjudul</label>
+                                <textarea id="admin-program-subtitle" rows="2" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-2">Daftar Program</h4>
+                                <div id="admin-programs-container" class="space-y-4">
+                                    <!-- Input program dinamis akan digenerasi di sini -->
+                                </div>
+                                <button type="button" id="add-program-btn" class="mt-4 text-sm bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600 transition">+ Tambah Program</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Galeri 'Momen Ceria'</h3>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <div id="admin-gallery-container" class="space-y-4">
+                                <!-- Input item galeri dinamis akan digenerasi di sini -->
+                            </div>
+                            <button type="button" id="add-gallery-item-btn" class="mt-4 text-sm bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600 transition">+ Tambah Momen</button>
+                        </div>
+                    </div>
+
+                    <!-- Contact Section Editor -->
+                     <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-contact-address" class="block text-sm font-medium text-gray-700">Alamat</label>
+                                <input type="text" id="admin-contact-address" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                            <div>
+                                <label for="admin-contact-phone" class="block text-sm font-medium text-gray-700">Telepon</label>
+                                <input type="text" id="admin-contact-phone" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                            <div>
+                                <label for="admin-contact-email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="admin-contact-email" class="mt-1 w-full p-2 border rounded-md">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Ikuti Kami (Media Sosial)</h3>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <div id="admin-social-links-container" class="space-y-4">
+                                <!-- Input tautan sosial dinamis akan digenerasi di sini -->
+                            </div>
+                            <button type="button" id="add-social-link-btn" class="mt-4 text-sm bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600 transition">+ Tambah Ikon Sosial</button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Section Editor -->
+                    <div>
+                        <h3 class="text-xl font-semibold border-b pb-2 mb-4">Bagian Footer</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-footer-tagline" class="block text-sm font-medium text-gray-700">Slogan Footer</label>
+                                <textarea id="admin-footer-tagline" rows="3" class="mt-1 w-full p-2 border rounded-md"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="w-full bg-emerald-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-emerald-600 transition duration-300 shadow-lg sticky bottom-6">
+                        Simpan Perubahan
+                    </button>
+                </form>
+                
+                <!-- Registrations Viewer -->
+                <div class="mt-12">
+                     <h3 class="text-xl font-semibold border-b pb-2 mb-4">Data Pendaftar</h3>
+                     <div id="registrations-list" class="space-y-4 max-h-96 overflow-y-auto">
+                         <!-- Data pendaftaran akan diinjeksikan di sini -->
+                         <p class="text-gray-500">Memuat data pendaftar...</p>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel Toggle Button -->
+    <!-- Tombol ini awalnya tersembunyi di HTML dan hanya akan ditampilkan oleh JavaScript jika admin login -->
+    <button id="admin-panel-toggle" class="hidden fixed bottom-5 right-5 bg-emerald-600 text-white p-4 rounded-full shadow-lg z-40 hover:bg-emerald-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37.996.608 2.296.096 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+    </button>
+
+    <!-- Floating Daftar Sekarang Button -->
+    <a href="#pendaftaran-awal" class="fixed bottom-5 left-5 bg-emerald-600 text-white p-4 rounded-full shadow-lg z-40 hover:bg-emerald-700 transition transform hover:scale-105 flex items-center space-x-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span class="hidden sm:inline">Daftar Sekarang</span>
+    </a>
+    
+    <!-- Custom Alert/Notification Box -->
+    <div id="notification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+        <p>Notification message</p>
+    </div>
+
+    <!-- Program Video Modal -->
+    <div id="program-video-modal" class="hidden program-video-modal">
+        <div id="program-video-modal-bg" class="program-video-modal-bg"></div>
+        <div class="program-video-modal-content">
+            <button id="program-video-modal-close" class="program-video-modal-close">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h2 id="program-video-modal-title" class="text-2xl font-bold gradient-text mb-6"></h2>
+            <!-- Kontainer untuk tab hari dan minggu -->
+            <div id="program-day-tabs-container" class="flex flex-wrap gap-2 mb-4 border-b pb-2"></div>
+            <div id="program-week-tabs-container" class="flex flex-wrap gap-2 mb-4 border-b pb-2 hidden"></div>
+
+            <div id="program-video-grid" class="video-grid">
+                <!-- Video program akan diinjeksikan di sini -->
+            </div>
+            <p id="program-video-empty-message" class="text-center text-gray-500 mt-4 hidden">Tidak ada video untuk program ini.</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, collection, onSnapshot, serverTimestamp, query, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- GLOBAL CONFIGURATION ---
+        // PENTING: Untuk menjalankan secara lokal atau di lingkungan Canvas, GANTI nilai-nilai di bawah ini dengan konfigurasi Firebase proyek Anda yang sebenarnya.
+        // Anda bisa mendapatkannya dari Firebase Console -> Project settings -> Your apps (Web app).
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoucMvEEOXbnPky9MIUDhXJdtCwk-KTU8",
+            authDomain: "tk-baiturrohman.firebaseapp.com",
+            projectId: "tk-baiturrohman",
+            storageBucket: "tk-baiturrohman.firebasestorage.app",
+            messagingSenderId: "944781669111",
+            appId: "1:944781669111:web:3dd90ad63ebfb1f0cbd9f2"
+        };     
+        // Variabel ini disediakan oleh lingkungan Canvas. Jangan diubah.
+        // Saat dijalankan secara lokal, __app_id akan undefined, dan 'default-app-id' akan digunakan.
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // PENTING: Ganti nilai di bawah ini dengan User UID akun admin Anda dari Firebase Console
+        // Ini adalah UID dari pengguna yang akan memiliki akses penuh ke panel admin.
+        const ADMIN_UID = "f2Gf6t1w5EfVeh7tfYfAo8k6q9c2"; // <--- GANTI INI DENGAN UID ADMIN ANDA YANG SEBENARNYA
+
+        // --- STATE ---
+        let currentGalleryItemId = null;
+        let unsubscribeComments = null;
+        let db, auth; // Firebase instances
+        let isAuthReady = false; // New state to track auth readiness
+        let unsubscribeRegistrations = null; // Untuk menyimpan fungsi unsubscribe listener pendaftaran
+
+        // --- DOM ELEMENTS ---
+        const loginModal = document.getElementById('login-modal');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const adminPanelBackdrop = document.getElementById('admin-panel-backdrop');
+        const adminPanelContentWrapper = document.getElementById('admin-panel-content-wrapper');
+        const adminPanelToggle = document.getElementById('admin-panel-toggle');
+        const closeAdminPanelBtn = document.getElementById('close-admin-panel');
+        const logoutButton = document.getElementById('logout-button');
+        const registrationForm = document.getElementById('registration-form');
+        const adminContentForm = document.getElementById('admin-content-form');
+        const notificationBox = document.getElementById('notification');
+        const addSliderImageBtn = document.getElementById('add-slider-image-btn');
+        const addSocialLinkBtn = document.getElementById('add-social-link-btn');
+        const addProgramBtn = document.getElementById('add-program-btn');
+        const runningTextContent = document.getElementById('running-text-content');
+        const addGalleryItemBtn = document.getElementById('add-gallery-item-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxBg = document.getElementById('lightbox-bg');
+        const lightboxCloseBtn = document.getElementById('lightbox-close');
+        const biodataModal = document.getElementById('biodata-modal');
+        const biodataModalClose = document.getElementById('biodata-modal-close');
+        const biodataSiswaLink = document.getElementById('biodata-siswa-link');
+        const biodataSiswaLinkMobile = document.getElementById('biodata-siswa-link-mobile');
+        const addYearGroupBtn = document.getElementById('add-year-group-btn');
+        const imageViewerModal = document.getElementById('image-viewer-modal');
+        const imageViewerContent = document.getElementById('image-viewer-content');
+        const imageViewerClose = document.getElementById('image-viewer-close');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mainLogo = document.getElementById('main-logo'); // Referensi ke elemen logo utama
+
+        // Program Video Modal Elements
+        const programVideoModal = document.getElementById('program-video-modal');
+        const programVideoModalBg = document.getElementById('program-video-modal-bg');
+        const programVideoModalCloseBtn = document.getElementById('program-video-modal-close');
+        const programVideoModalTitle = document.getElementById('program-video-modal-title');
+        const programVideoDayTabsContainer = document.getElementById('program-day-tabs-container'); 
+        const programVideoWeekTabsContainer = document.getElementById('program-week-tabs-container'); 
+        const programVideoGrid = document.getElementById('program-video-grid');
+        const programVideoEmptyMessage = document.getElementById('program-video-empty-message');
+
+
+        // --- AUTHENTICATION & SESSION HANDLING ---
+        
+        function showAdminUI() {
+            adminPanelToggle.classList.remove('hidden'); // Tampilkan tombol admin panel
+            adminPanelBackdrop.classList.remove('hidden'); // Menampilkan backdrop panel admin
+            loginModal.classList.add('hidden'); // Memastikan modal login tersembunyi
+        }
+
+        function hideAdminUI() {
+            adminPanelBackdrop.classList.add('hidden'); // Menyembunyikan backdrop panel admin
+            // adminPanelToggle TIDAK disembunyikan di sini, karena harus tetap terlihat setelah menutup panel
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            loginError.classList.add('hidden');
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                if (userCredential.user.uid === ADMIN_UID) {
+                    loginModal.classList.add('hidden');
+                    loginForm.reset();
+                    showNotification("Login admin berhasil!");
+                    showAdminUI(); // Tampilkan panel admin setelah login berhasil
+                } else {
+                    // Jika pengguna non-admin mencoba login, logout mereka dan tampilkan error
+                    await signOut(auth);
+                    loginError.textContent = "Akses ditolak: Hanya admin yang diizinkan.";
+                    loginError.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error("Login failed:", error.code);
+                loginError.textContent = "Email atau Password salah!";
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        logoutButton.addEventListener('click', async () => {
+            try {
+                // Hentikan listener pendaftaran sebelum logout
+                if (unsubscribeRegistrations) {
+                    unsubscribeRegistrations();
+                    unsubscribeRegistrations = null;
+                }
+                await signOut(auth);
+                showNotification("Logout berhasil.");
+                // Otentikasi ulang secara anonim setelah logout untuk akses publik
+                signInAnonymously(auth).catch(error => console.error("Anonymous sign-in after logout failed:", error));
+                
+                // Sembunyikan panel admin dan tombol admin toggle setelah logout
+                adminPanelBackdrop.classList.add('hidden');
+                adminPanelToggle.classList.add('hidden'); 
+            } catch (error) {
+                console.error("Error logging out:", error);
+                showNotification("Gagal logout.", true);
+            }
+        });
+
+        // Client-side Image Compression
+        /**
+         * Mengompres file gambar sebelum diunggah.
+         * Juga mengubah ukuran gambar jika melebihi batas maksimum.
+         * @param {File} file File gambar yang akan dikompres.
+         * @param {number} quality Kualitas gambar output (0.0 hingga 1.0).
+         * @param {number} maxSize Ukuran maksimum untuk lebar atau tinggi gambar.
+         * @returns {Promise<string>} Promise yang akan resolve dengan gambar terkompres sebagai data URL base64.
+         */
+        function compressImage(file, quality = 0.75, maxSize = 1280) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                // Baca file sebagai Data URL
+                reader.readAsDataURL(file);
+                reader.onerror = reject;
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let { width, height } = img;
+
+                        // Hitung dimensi baru untuk menjaga rasio aspek
+                        if (width > height) {
+                            if (width > maxSize) {
+                                height = Math.round(height * (maxSize / width));
+                                width = maxSize;
+                            }
+                        } else {
+                            if (height > maxSize) {
+                                width = Math.round(width * (maxSize / height));
+                                height = maxSize;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        // Gambar ulang gambar ke canvas dengan ukuran baru
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // Dapatkan data URL terkompres dengan kualitas yang ditentukan
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(dataUrl);
+                    };
+                    img.src = event.target.result;
+                };
+            });
+        }
+
+        // Image Upload Logic (MODIFIED FOR COMPRESSION)
+        async function handleImageUpload(event) {
+            const fileInput = event.target;
+            const group = fileInput.closest('.image-upload-group');
+            if (!group) {
+                console.error("Upload error: Could not find parent '.image-upload-group'");
+                return;
+            }
+            const targetTextInput = group.querySelector('.image-url-input');
+            if (!targetTextInput) {
+                console.error("Upload error: Could not find sibling '.image-url-input'");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            // Pastikan file yang dipilih adalah gambar
+            if (!file.type.startsWith('image/')) {
+                showNotification("File yang dipilih bukan gambar.", true);
+                fileInput.value = ''; // Reset input file
+                return;
+            }
+
+            // Get cloudinary settings from current form values
+            const cloudName = document.getElementById('admin-cloudinary-cloud-name').value;
+            const uploadPreset = document.getElementById('admin-cloudinary-upload-preset').value;
+
+            if (!cloudName || !uploadPreset) {
+                showNotification("Harap isi Cloud Name dan Upload Preset Cloudinary di pengaturan.", true);
+                fileInput.value = ''; // Reset file input
+                return;
+            }
+
+            const originalText = targetTextInput.value;
+            targetTextInput.value = 'Mengompres & mengunggah...'; // Teks status baru
+            targetTextInput.disabled = true;
+
+            try {
+                // Langkah 1: Kompres gambar sebelum diunggah
+                const compressedBase64 = await compressImage(file, 0.7, 1280); // Kualitas 70%, ukuran maks 1280px
+
+                // Langkah 2: Unggah gambar yang sudah dikompres (sebagai base64)
+                const formData = new FormData();
+                formData.append('file', compressedBase64); // Kirim string base64
+                formData.append('upload_preset', uploadPreset);
+
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error.message || 'Upload failed');
+                }
+
+                const data = await response.json();
+                targetTextInput.value = data.secure_url;
+                showNotification("Gambar berhasil diunggah!");
+            } catch (error) {
+                console.error("Image compression or upload error:", error);
+                showNotification(`Gagal mengunggah: ${error.message || 'Error tidak diketahui'}`, true);
+                targetTextInput.value = originalText;
+            } finally {
+                targetTextInput.disabled = false;
+                fileInput.value = ''; // Selalu reset input file
+            }
+        }
+        
+        // Admin Panel UI & Draft Logic
+        
+        adminPanelToggle.addEventListener('click', showAdminUI);
+        closeAdminPanelBtn.addEventListener('click', hideAdminUI);
+        // Tutup panel admin jika mengklik di luar konten (pada backdrop)
+        adminPanelBackdrop.addEventListener('click', (e) => {
+            if (e.target === adminPanelBackdrop) {
+                hideAdminUI();
+            }
+        });
+
+
+        addSliderImageBtn.addEventListener('click', () => createSliderImageInput());
+        addSocialLinkBtn.addEventListener('click', () => createSocialLinkInput());
+        addProgramBtn.addEventListener('click', () => createProgramInput());
+        addGalleryItemBtn.addEventListener('click', () => createGalleryItemInput());
+        addYearGroupBtn.addEventListener('click', () => createYearGroupInput());
+
+
+        // --- DATA HANDLING (FIRESTORE) ---
+
+        let contentDocRef; // Defined later in initializePage
+        let registrationsCollectionRef; // Defined later in initializePage
+
+        // Default content structure for initial load if no data in Firestore
+        const defaultContent = {
+            cloudinaryCloudName: '',
+            cloudinaryUploadPreset: '',
+            runningText: 'Selamat datang di Website TK Baiturrohman! Silakan isi konten melalui Panel Admin.',
+            heroTitle: 'Selamat Datang di TK Baiturrohman',
+            heroSubtitle: 'Silakan isi subjudul di Panel Admin.',
+            heroBackgroundUrl: 'https://placehold.co/1920x1080/f0fdf4/10b981?text=Latar+Belakang+Hero',
+            aboutTitle: 'Tentang Kami',
+            aboutSubtitle: 'Silakan isi deskripsi tentang kami di Panel Admin.',
+            aboutSliderImages: [],
+            feature1Title: 'Fitur Unggulan 1',
+            feature1Desc: 'Deskripsi fitur unggulan pertama.',
+            feature2Title: 'Fitur Unggulan 2',
+            feature2Desc: 'Deskripsi fitur unggulan kedua.',
+            feature3Title: 'Fitur Unggulan 3',
+            feature3Desc: 'Deskripsi fitur unggulan ketiga.',
+            programTitle: 'Program Kami',
+            programSubtitle: 'Silakan isi subjudul program di Panel Admin.',
+            featuredPrograms: [],
+            galleryItems: [],
+            contactAddress: 'Alamat TK Baiturrohman',
+            contactPhone: 'Nomor Telepon',
+            contactEmail: 'Email Kontak',
+            profileTitle: 'Profil Sekolah',
+            profileText: 'Silakan isi teks profil sekolah di Panel Admin.',
+            profileImageUrl: 'https://placehold.co/600x400/d1fae5/333333?text=Foto+Profil',
+            profileVideoUrl: '', // YouTube video ID only
+            socialLinks: [],
+            footerTagline: 'Slogan footer Anda.', 
+            studentBiodata: []
+        };
+
+
+        function populateAdminForm(data) {
+            document.getElementById('admin-cloudinary-cloud-name').value = data.cloudinaryCloudName || '';
+            document.getElementById('admin-cloudinary-upload-preset').value = data.cloudinaryUploadPreset || '';
+            document.getElementById('admin-running-text').value = data.runningText || '';
+            document.getElementById('admin-hero-title').value = data.heroTitle || '';
+            document.getElementById('admin-hero-subtitle').value = data.heroSubtitle || '';
+            document.getElementById('admin-hero-background').value = data.heroBackgroundUrl || '';
+            document.getElementById('admin-about-title').value = data.aboutTitle || '';
+            document.getElementById('admin-about-subtitle').value = data.aboutSubtitle || '';
+            document.getElementById('admin-feature-1-title').value = data.feature1Title || '';
+            document.getElementById('admin-feature-1-desc').value = data.feature1Desc || '';
+            document.getElementById('admin-feature-2-title').value = data.feature2Title || '';
+            document.getElementById('admin-feature-2-desc').value = data.feature2Desc || '';
+            document.getElementById('admin-feature-3-title').value = data.feature3Title || '';
+            document.getElementById('admin-feature-3-desc').value = data.feature3Desc || '';
+            document.getElementById('admin-program-title').value = data.programTitle || '';
+            document.getElementById('admin-program-subtitle').value = data.programSubtitle || '';
+            document.getElementById('admin-contact-address').value = data.contactAddress || '';
+            document.getElementById('admin-contact-phone').value = data.contactPhone || '';
+            document.getElementById('admin-contact-email').value = data.contactEmail || '';
+            document.getElementById('admin-profile-title').value = data.profileTitle || '';
+            document.getElementById('admin-profile-text').value = data.profileText || '';
+            document.getElementById('admin-profile-image').value = data.profileImageUrl || '';
+            document.getElementById('admin-profile-video').value = data.profileVideoUrl || ''; // YouTube ID
+            document.getElementById('admin-footer-tagline').value = data.footerTagline || ''; // NEW: Footer Tagline
+
+            // Populate dynamic fields
+            setupAboutSliderAdmin(data.aboutSliderImages || []);
+            setupSocialLinksAdmin(data.socialLinks || []);
+            setupProgramCardsAdmin(data.featuredPrograms || []);
+            setupGalleryAdmin(data.galleryItems || []);
+            setupBiodataSiswaAdmin(data.studentBiodata || []);
+        }
+
+        async function loadContent() {
+            try {
+                const docSnap = await getDoc(contentDocRef);
+                let data;
+
+                if (docSnap.exists()) {
+                    data = docSnap.data();
+                } else {
+                    // If document does not exist, check if current user is admin to initialize
+                    // This ensures default content is only written by an admin, preventing permission errors for anonymous users.
+                    if (isAuthReady && auth.currentUser && auth.currentUser.uid === ADMIN_UID) {
+                        console.log("Admin: Initializing default content in Firestore.");
+                        await setDoc(contentDocRef, defaultContent);
+                        data = defaultContent; // Use default after setting
+                    } else {
+                        console.log("Non-admin/Anonymous: Document does not exist, using default content in memory.");
+                        data = defaultContent; // Use default content in memory for non-admin/anonymous
+                    }
+                }
+                
+                updateLiveContent(data);
+                // Only populate admin form if user is admin and auth is ready
+                if (isAuthReady && auth.currentUser && auth.currentUser.uid === ADMIN_UID) {
+                    populateAdminForm(data);
+                }
+
+            } catch (error) {
+                console.error("Error loading content:", error);
+                // Display a general error message to the user if content loading fails
+                showNotification("Gagal memuat konten. Mungkin ada masalah koneksi atau izin. Detail error di konsol.", true);
+            }
+        }
+
+        function updateLiveContent(data) {
+            console.log('Loaded content data for public display:', data); // Diagnostic log
+            document.getElementById('running-text-content').textContent = data.runningText || '';
+            document.getElementById('hero-title').innerHTML = data.heroTitle || '';
+            document.getElementById('hero-subtitle').textContent = data.heroSubtitle || '';
+            document.getElementById('hero').style.backgroundImage = `url('${data.heroBackgroundUrl || ''}')`;
+            document.getElementById('about-title').innerHTML = data.aboutTitle || '';
+            document.getElementById('about-subtitle').textContent = data.aboutSubtitle || '';
+            document.getElementById('feature-1-title').textContent = data.feature1Title || '';
+            document.getElementById('feature-1-desc').textContent = data.feature1Desc || '';
+            document.getElementById('feature-2-title').textContent = data.feature2Title || '';
+            document.getElementById('feature-2-desc').textContent = data.feature2Desc || '';
+            document.getElementById('feature-3-title').textContent = data.feature3Title || '';
+            document.getElementById('feature-3-desc').textContent = data.feature3Desc || '';
+            document.getElementById('program-title').textContent = data.programTitle || '';
+            document.getElementById('program-subtitle').textContent = data.programSubtitle || '';
+            document.getElementById('contact-address').textContent = data.contactAddress || '';
+            document.getElementById('contact-phone').textContent = data.contactPhone || '';
+            document.getElementById('contact-email').textContent = data.contactEmail || '';
+            document.getElementById('profile-title').textContent = data.profileTitle || '';
+            document.getElementById('profile-text').textContent = data.profileText || '';
+            document.getElementById('profile-image').src = data.profileImageUrl || '';
+            const videoContainer = document.getElementById('profile-video-container');
+            const videoId = data.profileVideoUrl ? getYouTubeVideoId(data.profileVideoUrl) : null;
+            if (videoId) {
+                videoContainer.innerHTML = `<iframe class="w-full h-full rounded-lg shadow-lg" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                videoContainer.classList.remove('hidden');
+            } else {
+                videoContainer.innerHTML = '';
+                videoContainer.classList.add('hidden');
+            }
+            document.getElementById('footer-tagline').textContent = data.footerTagline || ''; 
+
+            setupAboutSliderPublic(data.aboutSliderImages || []);
+            setupSocialLinksPublic(data.socialLinks || []);
+            setupProgramCardsPublic(data.featuredPrograms || []);
+            setupGalleryPublic(data.galleryItems || []);
+            setupBiodataSiswaPublic(data.studentBiodata || []);
+        }
+
+
+        adminContentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const aboutSliderImages = Array.from(document.querySelectorAll('.admin-slider-image-input')).map(input => input.value.trim()).filter(Boolean);
+            const socialLinks = Array.from(document.querySelectorAll('.social-link-group')).map(group => ({
+                type: group.querySelector('.social-type-select').value,
+                url: group.querySelector('.social-url-input').value.trim()
+            })).filter(link => link.url);
+            
+            // Capture new fields: day, week and youtubeVideos
+            const featuredPrograms = Array.from(document.querySelectorAll('.program-input-group')).map(programGroup => {
+                const programTitle = programGroup.querySelector('.program-title-input').value.trim();
+                const programDesc = programGroup.querySelector('.program-desc-input').value.trim();
+                
+                const schedule = {};
+                Array.from(programGroup.querySelectorAll('.program-day-group')).forEach(dayGroup => {
+                    const day = dayGroup.querySelector('.program-day-select').value.trim();
+                    if (day) {
+                        const weekSchedule = {};
+                        Array.from(dayGroup.querySelectorAll('.program-week-group')).forEach(weekGroup => {
+                            const week = weekGroup.querySelector('.program-week-select').value.trim();
+                            if (week) {
+                                // Capture video ID and description
+                                const videos = Array.from(weekGroup.querySelectorAll('.program-video-item')).map(videoItem => ({
+                                    videoId: videoItem.querySelector('.program-video-input').value.trim(),
+                                    description: videoItem.querySelector('.program-video-description-input').value.trim()
+                                })).filter(v => v.videoId);
+                                weekSchedule[week] = videos;
+                            }
+                        });
+                        schedule[day] = weekSchedule;
+                    }
+                });
+
+                return {
+                    title: programTitle,
+                    description: programDesc,
+                    schedule: schedule 
+                };
+            }).filter(p => p.title || p.description);
+
+            const galleryItems = Array.from(document.querySelectorAll('.gallery-item-group')).map(group => ({
+                id: group.dataset.id,
+                type: group.querySelector('.gallery-type-select').value,
+                url: group.querySelector('.gallery-url-input').value.trim(),
+                title: group.querySelector('.gallery-title-input').value.trim(),
+                description: group.querySelector('.gallery-desc-input').value.trim()
+            })).filter(item => item.url);
+            
+            const studentBiodata = Array.from(document.querySelectorAll('.year-group')).map(yearGroup => {
+                const year = yearGroup.querySelector('.year-input').value.trim();
+                const students = Array.from(yearGroup.querySelectorAll('.student-group')).map(studentGroup => ({
+                    name: studentGroup.querySelector('.student-name-input').value.trim(),
+                    photoUrl: studentGroup.querySelector('.student-photo-input').value.trim(),
+                    info: studentGroup.querySelector('.student-info-input').value.trim()
+                })).filter(s => s.name);
+                return { year, students };
+            }).filter(yg => yg.year && yg.students.length > 0);
+
+            console.log('Saving studentBiodata:', studentBiodata); // Diagnostic log
+
+            const dataToSave = {
+                cloudinaryCloudName: document.getElementById('admin-cloudinary-cloud-name').value,
+                cloudinaryUploadPreset: document.getElementById('admin-cloudinary-upload-preset').value,
+                runningText: document.getElementById('admin-running-text').value,
+                heroTitle: document.getElementById('admin-hero-title').value,
+                heroSubtitle: document.getElementById('admin-hero-subtitle').value,
+                heroBackgroundUrl: document.getElementById('admin-hero-background').value,
+                aboutTitle: document.getElementById('admin-about-title').value,
+                aboutSubtitle: document.getElementById('admin-about-subtitle').value,
+                aboutSliderImages,
+                socialLinks,
+                featuredPrograms, 
+                galleryItems,
+                feature1Title: document.getElementById('admin-feature-1-title').value,
+                feature1Desc: document.getElementById('admin-feature-1-desc').value,
+                feature2Title: document.getElementById('admin-feature-2-title').value,
+                feature2Desc: document.getElementById('admin-feature-2-desc').value,
+                feature3Title: document.getElementById('admin-feature-3-title').value,
+                feature3Desc: document.getElementById('admin-feature-3-desc').value,
+                programTitle: document.getElementById('admin-program-title').value,
+                programSubtitle: document.getElementById('admin-program-subtitle').value,
+                contactAddress: document.getElementById('admin-contact-address').value,
+                contactPhone: document.getElementById('admin-contact-phone').value,
+                contactEmail: document.getElementById('admin-contact-email').value,
+                profileTitle: document.getElementById('admin-profile-title').value,
+                profileText: document.getElementById('admin-profile-text').value,
+                profileImageUrl: document.getElementById('admin-profile-image').value,
+                profileVideoUrl: document.getElementById('admin-profile-video').value,
+                studentBiodata,
+                footerTagline: document.getElementById('admin-footer-tagline').value, 
+            };
+
+            try {
+                // Hanya simpan jika auth.currentUser adalah admin
+                if (auth.currentUser && auth.currentUser.uid === ADMIN_UID) {
+                    await setDoc(contentDocRef, dataToSave, { merge: true });
+                    showNotification("Konten berhasil disimpan!");
+                    updateLiveContent(dataToSave); 
+                } else {
+                    showNotification("Akses ditolak: Anda bukan admin.", true);
+                }
+            } catch (error) {
+                console.error("Error saving content: ", error);
+                showNotification("Gagal menyimpan perubahan. Pastikan Anda login sebagai admin dan aturan keamanan sudah benar.", true);
+            }
+        });
+
+        registrationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newRegistration = {
+                childName: document.getElementById('child-name').value,
+                birthInfo: document.getElementById('birth-info').value,
+                parentName: document.getElementById('parent-name').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                address: document.getElementById('address').value,
+                timestamp: serverTimestamp()
+            };
+
+            try {
+                await addDoc(registrationsCollectionRef, newRegistration);
+                showNotification("Pendaftaran berhasil dikirim!");
+                registrationForm.reset();
+            } catch (error) {
+                console.error("Error adding registration: ", error);
+                showNotification("Gagal mengirim pendaftaran.", true);
+            }
+        });
+
+        function formatPhoneNumberForWhatsApp(phone) {
+            if (!phone) return '';
+            let cleaned = phone.replace(/\D/g, '');
+            if (cleaned.startsWith('0')) {
+                return '62' + cleaned.substring(1);
+            }
+            if (cleaned.startsWith('62')) {
+                return cleaned;
+            }
+            return '62' + cleaned;
+        }
+
+        function listenForRegistrations() {
+            // Pastikan db dan registrationsCollectionRef sudah diinisialisasi
+            if (!db || !registrationsCollectionRef) {
+                console.error("Firestore not initialized for registrations listener.");
+                return;
+            }
+
+            const q = query(registrationsCollectionRef, orderBy('timestamp', 'desc')); // Urutkan berdasarkan timestamp terbaru
+            // Hentikan listener sebelumnya jika ada
+            if (unsubscribeRegistrations) {
+                unsubscribeRegistrations();
+            }
+            unsubscribeRegistrations = onSnapshot(q, (snapshot) => {
+                const list = document.getElementById('registrations-list');
+                if (snapshot.empty) {
+                    list.innerHTML = `<p class="text-gray-500">Belum ada pendaftar.</p>`;
+                    return;
+                }
+                
+                list.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const reg = doc.data();
+                    const regId = doc.id; // Dapatkan ID dokumen untuk penghapusan
+                    const regDate = reg.timestamp ? new Date(reg.timestamp.toDate()).toLocaleString('id-ID') : 'No date';
+                    
+                    const formattedPhone = formatPhoneNumberForWhatsApp(reg.whatsapp);
+                    const message = `*Pendaftaran Siswa Baru TK Baiturrohman*\n\nTerima kasih telah mendaftar. Berikut adalah detail pendaftaran Anda:\n\n*Nama Anak:* ${reg.childName}\n*Tempat, Tgl Lahir:* ${reg.birthInfo}\n*Nama Wali:* ${reg.parentName}\n*Alamat:* ${reg.address}\n*No. WhatsApp:* ${reg.whatsapp}\n\nKami akan segera menghubungi Anda untuk informasi selanjutnya.\nTerima kasih.`;
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappLink = `https://api.whatsapp.com/send?phone=${formattedPhone}&text=${encodedMessage}`;
+
+                    const element = document.createElement('div');
+                    element.className = 'p-4 bg-gray-100 rounded-lg flex justify-between items-center';
+                    element.innerHTML = `
+                        <div>
+                            <p class="font-bold">${reg.childName}</p>
+                            <p class="text-sm text-gray-600">Wali: ${reg.parentName}</p>
+                            <p class="text-sm text-gray-600">WA: ${reg.whatsapp}</p>
+                            <p class="text-xs text-gray-400 mt-1">Tanggal: ${regDate}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer" title="Kirim detail via WhatsApp" class="flex-shrink-0 bg-green-500 text-white p-2 rounded-full hover:bg-green-600 transition duration-300 transform hover:scale-110">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+                                </svg>
+                            </a>
+                            <button data-id="${regId}" class="delete-registration-btn bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition duration-300 transform hover:scale-110" title="Hapus Pendaftaran">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(element);
+                });
+
+                // Tambahkan event listener untuk tombol hapus
+                list.querySelectorAll('.delete-registration-btn').forEach(button => {
+                    button.addEventListener('click', async (e) => {
+                        const regIdToDelete = e.currentTarget.dataset.id;
+                        // Menggunakan modal kustom untuk konfirmasi
+                        showCustomConfirm("Apakah Anda yakin ingin menghapus pendaftaran ini?", async () => {
+                            try {
+                                await deleteDoc(doc(db, `artifacts/${appId}/public/data/registrations`, regIdToDelete));
+                                showNotification("Pendaftaran berhasil dihapus!");
+                            } catch (error) {
+                                console.error("Error deleting registration:", error);
+                                showNotification("Gagal menghapus pendaftaran.", true);
+                            }
+                        });
+                    });
+                });
+
+            }, (error) => {
+                console.error("Error in registrations snapshot listener: ", error);
+                // Notifikasi tidak ditampilkan di sini karena bisa jadi disebabkan oleh aturan keamanan atau tidak adanya data
+            });
+        }
+
+        function showNotification(message, isError = false, duration = 3000) {
+            notificationBox.textContent = message;
+            notificationBox.classList.remove('hidden');
+            notificationBox.classList.toggle('bg-red-500', isError);
+            notificationBox.classList.toggle('bg-gray-800', !isError);
+            setTimeout(() => {
+                notificationBox.classList.add('hidden');
+            }, duration);
+        }
+
+        // Custom Confirmation Modal (mengganti window.confirm)
+        function showCustomConfirm(message, onConfirm) {
+            const confirmModal = document.createElement('div');
+            confirmModal.className = 'fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-[200] p-4';
+            confirmModal.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-2xl w-full max-w-sm text-center">
+                    <p class="text-lg font-semibold mb-6">${message}</p>
+                    <div class="flex justify-center space-x-4">
+                        <button id="confirm-yes" class="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 transition">Ya</button>
+                        <button id="confirm-no" class="bg-gray-300 text-gray-800 px-5 py-2 rounded-lg hover:bg-gray-400 transition">Tidak</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(confirmModal);
+
+            document.getElementById('confirm-yes').addEventListener('click', () => {
+                onConfirm();
+                confirmModal.remove();
+            });
+            document.getElementById('confirm-no').addEventListener('click', () => {
+                confirmModal.remove();
+            });
+        }
+
+
+        // --- About Us Slider Logic (Public Display) ---
+        let slideIndex = 0;
+        let sliderInterval;
+
+        function showSlides() {
+            const slides = document.getElementsByClassName("about-slide");
+            if (slides.length === 0) {
+                if (sliderInterval) clearInterval(sliderInterval);
+                return;
+            }
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            sliderInterval = setTimeout(showSlides, 4000);
+        }
+
+        function setupAboutSliderPublic(images) {
+            const sliderContainer = document.getElementById('about-slider');
+            sliderContainer.innerHTML = '';
+            const validImages = images.filter(url => url && url.trim() !== '');
+            if (validImages.length === 0) {
+                sliderContainer.innerHTML = '<p class="text-center text-gray-500 text-sm">Tidak ada gambar untuk ditampilkan. Tambahkan di Panel Admin.</p>';
+            } else {
+                validImages.forEach(url => {
+                    const slideDiv = document.createElement('div');
+                    slideDiv.className = 'about-slide fade';
+                    slideDiv.innerHTML = `<img src="${url}" alt="Foto kegiatan anak-anak" onerror="this.src='https://placehold.co/600x400/fecaca/991b1b?text=Gambar+Gagal+Dimuat'"/>`;
+                    sliderContainer.appendChild(slideDiv);
+                });
+            }
+            
+            if (sliderInterval) clearInterval(sliderInterval);
+            if (validImages.length > 0) {
+                slideIndex = 0; // Reset slide index
+                showSlides();
+            } 
+        }
+        
+        // --- About Us Slider Logic (Admin Panel) ---
+        function setupAboutSliderAdmin(images) {
+            const adminImageInputsContainer = document.getElementById('admin-about-slider-images');
+            adminImageInputsContainer.innerHTML = '';
+            let imagesToDisplay = images.length > 0 ? [...images] : ['']; // Pastikan setidaknya ada satu input kosong
+            imagesToDisplay.forEach(imageUrl => createSliderImageInput(imageUrl));
+        }
+
+        function createSliderImageInput(value = '') {
+            const container = document.getElementById('admin-about-slider-images');
+            const group = document.createElement('div');
+            group.className = 'flex items-center space-x-2 image-upload-group';
+            
+            const textInput = document.createElement('input');
+            textInput.type = 'text';
+            textInput.className = 'w-full p-2 border rounded-md admin-slider-image-input image-url-input';
+            textInput.placeholder = 'URL Gambar';
+            textInput.value = value;
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.className = 'hidden file-input';
+            fileInput.accept = 'image/*';
+
+            const uploadBtn = document.createElement('button');
+            uploadBtn.type = 'button';
+            uploadBtn.className = 'upload-btn bg-emerald-500 text-white px-3 py-2 rounded-md hover:bg-emerald-600 transition text-sm whitespace-nowrap';
+            uploadBtn.textContent = 'Unggah';
+            // Event listener untuk tombol upload didelegasikan pada admin-panel
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'bg-red-500 text-white px-3 py-2 rounded-md hover:bg-red-600 transition';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.onclick = () => group.remove();
+
+            group.appendChild(textInput);
+            group.appendChild(fileInput);
+            group.appendChild(uploadBtn);
+            group.appendChild(deleteBtn);
+            container.appendChild(group);
+        }
+
+        // --- Social Links Logic (Public Display) ---
+        const socialIconSVGs = {
+            instagram: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>`,
+            facebook: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>`,
+            youtube: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>`
+        };
+
+        function setupSocialLinksPublic(links) {
+            const footerContainer = document.getElementById('social-icons-container');
+            footerContainer.innerHTML = '';
+            if (links && links.length > 0) {
+                links.forEach(link => {
+                    if (link.url && link.type && socialIconSVGs[link.type]) {
+                        const a = document.createElement('a');
+                        a.href = link.url;
+                        a.target = "_blank";
+                        a.rel = "noopener noreferrer";
+                        a.className = 'text-gray-400 hover:text-white';
+                        a.innerHTML = socialIconSVGs[link.type];
+                        footerContainer.appendChild(a);
+                    }
+                });
+            } else {
+                footerContainer.innerHTML = '<p class="text-gray-500 text-sm">Tambahkan tautan sosial di Panel Admin.</p>';
+            }
+        }
+
+        // --- Social Links Logic (Admin Panel) ---
+        function setupSocialLinksAdmin(links) {
+            const adminContainer = document.getElementById('admin-social-links-container');
+            adminContainer.innerHTML = '';
+            if (links.length > 0) {
+                links.forEach(link => createSocialLinkInput(link.type, link.url));
+            } else {
+                createSocialLinkInput(); // Tambahkan satu input kosong secara default
+            }
+        }
+
+        function createSocialLinkInput(type = 'instagram', url = '') {
+            const container = document.getElementById('admin-social-links-container');
+            const group = document.createElement('div');
+            group.className = 'flex items-center space-x-2';
+
+            const select = document.createElement('select');
+            select.className = 'social-type-select p-2 border rounded-md bg-white';
+            for (const key in socialIconSVGs) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+                if (key === type) option.selected = true;
+                select.appendChild(option);
+            }
+
+            const input = document.createElement('input');
+            input.type = 'url';
+            input.className = 'social-url-input w-full p-2 border rounded-md';
+            input.placeholder = 'https://...';
+            input.value = url;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'bg-red-500 text-white px-2 py-1 rounded-md hover:bg-red-600 transition';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.onclick = () => group.remove();
+
+            group.appendChild(select);
+            group.appendChild(input);
+            group.appendChild(deleteBtn);
+            container.appendChild(group);
+        }
+
+        // --- Featured Programs Logic (Public Display) ---
+        const programIconSVGs = [
+            `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5z" /><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M1 12v7a2 2 0 002 2h18a2 2 0 002-2v-7" /></svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>`
+        ];
+
+        function setupProgramCardsPublic(programs) {
+            const cardsContainer = document.getElementById('program-cards-container');
+            cardsContainer.innerHTML = '';
+            
+            const programsToDisplay = (programs && programs.length > 0) ? programs : [];
+
+            if (programsToDisplay.length === 0) {
+                cardsContainer.innerHTML = '<p class="text-center text-gray-500 col-span-full">Belum ada program yang ditambahkan. Tambahkan di Panel Admin.</p>';
+                return;
+            }
+
+            programsToDisplay.forEach((program, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-8 rounded-2xl shadow-lg transform hover:-translate-y-2 transition-all duration-300 cursor-pointer'; 
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', (index + 1) * 100);
+                
+                let methodDisplay = '';
+                if (program.schedule && Object.keys(program.schedule).length > 0) {
+                    const firstDay = Object.keys(program.schedule)[0];
+                    const firstWeek = Object.keys(program.schedule[firstDay])[0];
+                    if (firstDay && firstWeek) {
+                         methodDisplay = `<p class="text-emerald-700 font-semibold mt-2">Jadwal: ${firstDay} ${firstWeek} (dan seterusnya...)</p>`;
+                    } else if (firstDay) {
+                         methodDisplay = `<p class="text-emerald-700 font-semibold mt-2">Jadwal: ${firstDay} (dan seterusnya...)</p>`;
+                    }
+                } else {
+                    methodDisplay = `<p class="text-gray-500 text-sm mt-2">Jadwal belum tersedia</p>`;
+                }
+
+
+                card.innerHTML = `
+                    <div class="h-16 w-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+                        ${programIconSVGs[index % programIconSVGs.length]}
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">${program.title || 'Judul Program'}</h3>
+                    <p class="text-gray-600">${program.description || 'Deskripsi program.'}</p>
+                    ${methodDisplay}
+                `;
+                // Add event listener to open program video modal
+                card.addEventListener('click', () => openProgramVideosModal(program.title, program.schedule));
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        // --- Featured Programs Logic (Admin Panel) ---
+        // Helper untuk mengurutkan hari
+        const dayOrder = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        function sortDays(schedule) {
+            return Object.keys(schedule).sort((a, b) => {
+                return dayOrder.indexOf(a) - dayOrder.indexOf(b);
+            });
+        }
+
+        // Helper untuk mengurutkan minggu
+        function sortWeeks(weekSchedule) {
+            return Object.keys(weekSchedule).sort((a, b) => {
+                const weekNumA = parseInt(a.replace('Minggu ke-', ''));
+                const weekNumB = parseInt(b.replace('Minggu ke-', ''));
+                return weekNumA - weekNumB;
+            });
+        }
+
+        function setupProgramCardsAdmin(programs) {
+            const adminContainer = document.getElementById('admin-programs-container');
+            adminContainer.innerHTML = '';
+            if (programs.length > 0) {
+                // Urutkan program berdasarkan judul (opsional, bisa disesuaikan)
+                const sortedPrograms = [...programs].sort((a, b) => a.title.localeCompare(b.title));
+                sortedPrograms.forEach(program => createProgramInput(program));
+            } else {
+                createProgramInput(); // Tambahkan satu input kosong secara default
+            }
+        }
+
+        function createProgramInput(program = { title: '', description: '', schedule: {} }) {
+            const container = document.getElementById('admin-programs-container');
+            const group = document.createElement('div');
+            group.className = 'program-input-group p-4 border rounded-md relative';
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'absolute top-2 right-2 bg-red-500 text-white w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-600 transition text-xs';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.onclick = () => group.remove();
+
+            group.innerHTML = `
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Judul Program</label>
+                    <input type="text" class="program-title-input mt-1 w-full p-2 border rounded-md" value="${program.title}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mt-2">Deskripsi Program</label>
+                    <textarea rows="3" class="program-desc-input mt-1 w-full p-2 border rounded-md">${program.description}</textarea>
+                </div>
+                <div class="mt-4 p-3 bg-gray-100 rounded-md">
+                    <h5 class="text-md font-semibold mb-2">Jadwal Belajar (Video YouTube)</h5>
+                    <div class="program-schedule-container space-y-3">
+                        <!-- Dynamic day groups will be appended here -->
+                    </div>
+                    <button type="button" class="add-program-day-btn mt-2 text-sm bg-blue-500 text-white px-3 py-1 rounded-md hover:bg-blue-600 transition">+ Tambah Hari</button>
+                </div>
+            `;
+
+            const scheduleContainer = group.querySelector('.program-schedule-container');
+            // Populate existing schedule, ensuring days are sorted
+            if (program.schedule) {
+                const sortedDays = sortDays(program.schedule);
+                sortedDays.forEach(day => {
+                    createProgramDayInput(scheduleContainer, day, program.schedule[day]);
+                });
+            } else {
+                // createProgramDayInput(scheduleContainer); // Don't add default if no schedule, let user add it
+            }
+
+            group.querySelector('.add-program-day-btn').addEventListener('click', () => createProgramDayInput(scheduleContainer));
+            container.appendChild(group);
+        }
+
+        function createProgramDayInput(container, day = '', weekData = {}) {
+            const dayGroup = document.createElement('div');
+            dayGroup.className = 'program-day-group p-3 border border-dashed rounded-md relative bg-white';
+            dayGroup.innerHTML = `
+                <button type="button" class="remove-program-day-btn absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">&times;</button>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Hari</label>
+                    <select class="program-day-select mt-1 w-full p-2 border rounded-md bg-white">
+                        <option value="">Pilih Hari</option>
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                        <option value="Kamis">Kamis</option>
+                        <option value="Jumat">Jumat</option>
+                        <option value="Sabtu">Sabtu</option>
+                    </select>
+                </div>
+                <div class="program-weeks-container space-y-2 mt-3">
+                    <!-- Dynamic week groups will be appended here -->
+                </div>
+                <button type="button" class="add-program-week-btn mt-2 text-sm bg-green-500 text-white px-3 py-1 rounded-md hover:bg-green-600 transition">+ Tambah Minggu</button>
+            `;
+
+            const daySelect = dayGroup.querySelector('.program-day-select');
+            if (day) {
+                daySelect.value = day;
+            }
+
+            const weeksContainer = dayGroup.querySelector('.program-weeks-container');
+            // Populate existing week data, ensuring weeks are sorted
+            if (weekData) {
+                const sortedWeeks = sortWeeks(weekData);
+                sortedWeeks.forEach(week => {
+                    createProgramWeekInput(weeksContainer, week, weekData[week]);
+                });
+            } else {
+                // createProgramWeekInput(weeksContainer); // Don't add default if no week data, let user add it
+            }
+
+            dayGroup.querySelector('.add-program-week-btn').addEventListener('click', () => createProgramWeekInput(weeksContainer));
+            dayGroup.querySelector('.remove-program-day-btn').addEventListener('click', () => dayGroup.remove());
+            container.appendChild(dayGroup);
+        }
+
+        function createProgramWeekInput(container, week = '', videos = []) {
+            const weekGroup = document.createElement('div');
+            weekGroup.className = 'program-week-group p-3 border rounded-md relative bg-gray-50';
+            weekGroup.innerHTML = `
+                <button type="button" class="remove-program-week-btn absolute -top-2 -right-2 bg-red-400 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">&times;</button>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Minggu</label>
+                    <select class="program-week-select mt-1 w-full p-2 border rounded-md bg-white">
+                        <option value="">Pilih Minggu</option>
+                        <option value="Minggu ke-1">Minggu ke-1</option>
+                        <option value="Minggu ke-2">Minggu ke-2</option>
+                        <option value="Minggu ke-3">Minggu ke-3</option>
+                        <option value="Minggu ke-4">Minggu ke-4</option>
+                        <option value="Minggu ke-5">Minggu ke-5</option> 
+                    </select>
+                </div>
+                <div class="program-videos-container space-y-2 mt-3">
+                    <!-- Dynamic video inputs will be appended here -->
+                </div>
+                <button type="button" class="add-program-video-btn mt-2 text-sm bg-purple-500 text-white px-3 py-1 rounded-md hover:bg-purple-600 transition">+ Tambah Video</button>
+            `;
+
+            const weekSelect = weekGroup.querySelector('.program-week-select');
+            if (week) {
+                weekSelect.value = week;
+            }
+
+            const videosContainer = weekGroup.querySelector('.program-videos-container');
+            if (videos && videos.length > 0) {
+                videos.forEach(video => createProgramVideoInput(videosContainer, video.videoId, video.description));
+            } else {
+                createProgramVideoInput(videosContainer); // Add a default video input
+            }
+
+            weekGroup.querySelector('.add-program-video-btn').addEventListener('click', () => createProgramVideoInput(videosContainer));
+            weekGroup.querySelector('.remove-program-week-btn').addEventListener('click', () => weekGroup.remove());
+            container.appendChild(weekGroup);
+        }
+
+        function createProgramVideoInput(container, videoId = '', description = '') {
+            const videoItem = document.createElement('div');
+            videoItem.className = 'program-video-item p-2 border rounded-md bg-white relative';
+            videoItem.innerHTML = `
+                <button type="button" class="remove-program-video-btn absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">&times;</button>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700">ID Video YouTube</label>
+                    <input type="text" class="program-video-input w-full p-2 border rounded-md" placeholder="Contoh: dQw4w9WgXcQ" value="${videoId}">
+                </div>
+                <div class="mt-2">
+                    <label class="block text-xs font-medium text-gray-700">Keterangan Video</label>
+                    <textarea rows="2" class="program-video-description-input w-full p-2 border rounded-md" placeholder="Keterangan singkat tentang video ini...">${description}</textarea>
+                </div>
+            `;
+            videoItem.querySelector('.remove-program-video-btn').addEventListener('click', () => videoItem.remove());
+            container.appendChild(videoItem);
+        }
+
+        // --- Gallery & Lightbox Logic ---
+        function getYouTubeVideoId(url) {
+            // Updated, lebih tangguh regex untuk mendukung berbagai format URL YouTube
+            const regExp = /^.*(?:(?:youtu\.be\/|v\/|vi\/|u\/\w\/|embed\/|shorts\/)|(?:(?:watch)?\?v(?:i)?=|\&v(?:i)?=))([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[1].length == 11) ? match[1] : null;
+        }
+
+        // --- Gallery Logic (Public Display) ---
+        function setupGalleryPublic(items) {
+            const galleryContainer = document.getElementById('gallery-container');
+            galleryContainer.innerHTML = '';
+
+            if (items && items.length > 0) {
+                items.forEach(item => {
+                    const itemWrapper = document.createElement('div');
+                    itemWrapper.className = 'gallery-item';
+                    itemWrapper.setAttribute('data-aos', 'zoom-in');
+                    
+                    let thumbnailUrl = item.url;
+                    if (item.type === 'video') {
+                        const videoId = getYouTubeVideoId(item.url);
+                        if (videoId) {
+                            thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                        } else {
+                            // Fallback untuk URL YouTube yang tidak valid
+                            thumbnailUrl = 'https://placehold.co/400x400/fecaca/991b1b?text=Invalid+Video';
+                        }
+                    }
+
+                    itemWrapper.innerHTML = `
+                        <img class="h-auto w-full object-cover aspect-square" src="${thumbnailUrl}" alt="${item.title}" onerror="this.src='https://placehold.co/400x400/fecaca/991b1b?text=Error'">
+                        <div class="gallery-overlay">
+                            ${item.type === 'video' ? '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8.118v3.764a1 1 0 001.555.832l3.197-1.882a1 1 0 000-1.664l-3.197-1.882z" clip-rule="evenodd" /></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>'}
+                        </div>
+                    `;
+                    itemWrapper.addEventListener('click', () => openLightbox(item));
+                    galleryContainer.appendChild(itemWrapper);
+                });
+            } else {
+                galleryContainer.innerHTML = '<p class="text-center text-gray-500 col-span-full">Belum ada item galeri yang ditambahkan. Tambahkan di Panel Admin.</p>';
+            }
+        }
+
+        // --- Gallery Logic (Admin Panel) ---
+        function setupGalleryAdmin(items) {
+            const adminContainer = document.getElementById('admin-gallery-container');
+            adminContainer.innerHTML = '';
+            if (items.length > 0) {
+                items.forEach(item => createGalleryItemInput(item));
+            } else {
+                createGalleryItemInput(); // Tambahkan satu input kosong secara default
+            }
+        }
+
+        function createGalleryItemInput(item = { id: `item-${Date.now()}`, type: 'image', url: '', title: '', description: '' }) {
+            const container = document.getElementById('admin-gallery-container');
+            const group = document.createElement('div');
+            group.className = 'gallery-item-group image-upload-group p-4 border rounded-md relative space-y-2';
+            group.dataset.id = item.id; // Tetapkan ID
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'absolute top-2 right-2 bg-red-500 text-white w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-600 transition text-xs';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.onclick = () => group.remove();
+
+            const typeSelect = document.createElement('select');
+            typeSelect.className = 'gallery-type-select p-2 border rounded-md bg-white';
+            typeSelect.innerHTML = `
+                <option value="image" ${item.type === 'image' ? 'selected' : ''}>Foto</option>
+                <option value="video" ${item.type === 'video' ? 'selected' : ''}>Video</option>
+            `;
+
+            const urlInput = document.createElement('input');
+            urlInput.type = 'text';
+            urlInput.className = 'gallery-url-input image-url-input w-full p-2 border rounded-md';
+            urlInput.placeholder = 'URL Gambar atau ID Video YouTube';
+            urlInput.value = item.url;
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.className = 'hidden file-input';
+            fileInput.accept = 'image/*';
+
+            const uploadBtn = document.createElement('button');
+            uploadBtn.type = 'button';
+            uploadBtn.className = 'upload-btn bg-emerald-500 text-white px-3 py-2 rounded-md hover:bg-emerald-600 transition text-sm whitespace-nowrap';
+            uploadBtn.textContent = 'Unggah';
+            // Event listener untuk tombol upload didelegasikan pada admin-panel
+            
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.className = 'gallery-title-input w-full p-2 border rounded-md';
+            titleInput.placeholder = 'Judul Momen';
+            titleInput.value = item.title;
+
+            const descInput = document.createElement('textarea');
+            descInput.className = 'gallery-desc-input w-full p-2 border rounded-md';
+            descInput.rows = '2';
+            descInput.placeholder = 'Keterangan singkat...';
+            descInput.value = item.description;
+
+            const inputGroup = document.createElement('div');
+            inputGroup.className = 'flex items-center space-x-2';
+            inputGroup.appendChild(typeSelect);
+            inputGroup.appendChild(urlInput);
+            inputGroup.appendChild(fileInput); // Tambahkan input file ke grup
+            inputGroup.appendChild(uploadBtn);
+
+            group.appendChild(deleteBtn);
+            group.appendChild(inputGroup);
+            group.appendChild(titleInput);
+            group.appendChild(descInput);
+            
+            container.appendChild(group);
+        }
+
+        function openLightbox(item) {
+            currentGalleryItemId = item.id;
+            const mediaContainer = document.getElementById('lightbox-media');
+            const titleEl = document.getElementById('lightbox-title');
+            const descEl = document.getElementById('lightbox-description');
+            mediaContainer.innerHTML = ''; // Clear previous content
+
+            if (item.type === 'image') {
+                mediaContainer.innerHTML = `<img src="${item.url}" alt="${item.title}" onerror="this.src='https://placehold.co/600x400/fecaca/991b1b?text=Gambar+Gagal+Dimuat'">`;
+            } else if (item.type === 'video') {
+                const videoId = getYouTubeVideoId(item.url);
+                if (videoId) {
+                    // Embed YouTube video with autoplay
+                    mediaContainer.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else {
+                    mediaContainer.innerHTML = `<p class="text-red-500">URL YouTube tidak valid.</p>`;
+                }
+            }
+            titleEl.textContent = item.title;
+            descEl.textContent = item.description;
+            lightbox.classList.remove('hidden');
+            loadComments(item.id);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            currentGalleryItemId = null;
+            if (unsubscribeComments) {
+                unsubscribeComments(); // Hentikan mendengarkan komentar
+                unsubscribeComments = null;
+            }
+            document.getElementById('lightbox-comments-list').innerHTML = ''; // Hapus komentar
+            document.getElementById('lightbox-media').innerHTML = ''; // Hapus konten media untuk menghentikan video
+        }
+
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+        lightboxBg.addEventListener('click', closeLightbox);
+        
+        // --- Comments Logic ---
+        const commentForm = document.getElementById('lightbox-comment-form');
+        commentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentGalleryItemId) return;
+
+            const nameInput = document.getElementById('comment-name');
+            const textInput = document.getElementById('comment-text');
+            const name = nameInput.value.trim();
+            const comment = textInput.value.trim();
+
+            if (!name || !comment) {
+                showNotification("Nama dan komentar tidak boleh kosong.", true);
+                return;
+            }
+
+            const commentsCollectionRef = collection(db, `artifacts/${appId}/public/data/gallery_comments/${currentGalleryItemId}/comments`);
+            try {
+                await addDoc(commentsCollectionRef, {
+                    name,
+                    comment,
+                    timestamp: serverTimestamp()
+                });
+                nameInput.value = '';
+                textInput.value = '';
+                showNotification("Komentar berhasil dikirim!");
+            } catch (error) {
+                console.error("Error adding comment: ", error);
+                showNotification("Gagal mengirim komentar.", true);
+            }
+        });
+
+        function loadComments(galleryItemId) {
+            const commentsList = document.getElementById('lightbox-comments-list');
+            const commentsCollectionRef = collection(db, `artifacts/${appId}/public/data/gallery_comments/${galleryItemId}/comments`);
+            const q = query(commentsCollectionRef, orderBy('timestamp', 'asc'));
+
+            unsubscribeComments = onSnapshot(q, (snapshot) => {
+                commentsList.innerHTML = '';
+                if (snapshot.empty) {
+                    commentsList.innerHTML = '<p class="text-sm text-gray-500">Belum ada komentar. Jadilah yang pertama!</p>';
+                    return;
+                }
+                snapshot.forEach(doc => {
+                    const comment = doc.data();
+                    const commentEl = document.createElement('div');
+                    commentEl.className = 'bg-gray-100 p-3 rounded-lg';
+                    commentEl.innerHTML = `
+                        <p class="font-semibold text-sm">${comment.name}</p>
+                        <p class="text-sm text-gray-700">${comment.comment}</p>
+                    `;
+                    commentsList.appendChild(commentEl);
+                });
+            }, (error) => {
+                console.error("Error loading comments:", error);
+                commentsList.innerHTML = '<p class="text-sm text-red-500">Gagal memuat komentar.</p>';
+            });
+        }
+
+
+        // --- BIODATA SISWA LOGIC (Public Display) ---
+        biodataSiswaLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            biodataModal.classList.remove('hidden');
+        });
+        biodataSiswaLinkMobile.addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileMenu.classList.add('hidden'); // Tutup menu mobile jika dibuka dari sana
+            biodataModal.classList.remove('hidden');
+        });
+        biodataModalClose.addEventListener('click', () => biodataModal.classList.add('hidden'));
+
+        function setupBiodataSiswaPublic(yearGroups = []) {
+            console.log('Rendering public biodata with data:', yearGroups); // Diagnostic log
+            const biodataContainer = document.getElementById('biodata-container');
+            biodataContainer.innerHTML = '';
+
+            if (!yearGroups || yearGroups.length === 0) { 
+                biodataContainer.innerHTML = '<p class="text-center text-gray-500">Belum ada data siswa yang ditambahkan. Tambahkan di Panel Admin.</p>';
+                return;
+            }
+
+            yearGroups.forEach(group => {
+                // Pastikan group.year adalah string dan tidak kosong
+                if (!group.year || group.year.trim() === '') {
+                    console.warn('Skipping year group with empty year:', group);
+                    return;
+                }
+
+                const yearSection = document.createElement('div');
+                yearSection.innerHTML = `<h3 class="text-2xl font-bold text-emerald-600 mb-4">${group.year}</h3>`;
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4';
+                
+                if (group.students && group.students.length > 0) {
+                    group.students.forEach(student => {
+                         // Pastikan student.name adalah string dan tidak kosong
+                        if (!student.name || student.name.trim() === '') {
+                            console.warn('Skipping student with empty name:', student);
+                            return;
+                        }
+                        const studentCard = document.createElement('div');
+                        studentCard.className = 'text-center';
+                        studentCard.innerHTML = `
+                            <img src="${student.photoUrl || 'https://placehold.co/400x400/e0e0e0/333333?text=Foto'}" alt="${student.name}" class="w-24 h-24 md:w-32 md:h-32 object-cover rounded-full mx-auto mb-2 shadow-md cursor-pointer" onclick="window.openImageViewer('${student.photoUrl}')">
+                            <h4 class="font-semibold">${student.name}</h4>
+                            <p class="text-xs text-gray-500">${student.info || ''}</p>
+                        `;
+                        grid.appendChild(studentCard);
+                    });
+                } else {
+                    grid.innerHTML = '<p class="text-sm text-gray-500 col-span-full">Belum ada siswa di tahun ajaran ini.</p>';
+                }
+                
+                yearSection.appendChild(grid);
+                biodataContainer.appendChild(yearSection);
+            });
+        }
+
+        // --- BIODATA SISWA LOGIC (Admin Panel) ---
+        function setupBiodataSiswaAdmin(yearGroups = []) {
+            const adminContainer = document.getElementById('admin-biodata-container');
+            adminContainer.innerHTML = '';
+
+            if (yearGroups.length > 0) {
+                yearGroups.forEach(group => createYearGroupInput(group));
+            } else {
+                createYearGroupInput(); // Tambahkan satu grup kosong di admin secara default
+            }
+        }
+
+        function createYearGroupInput(group = { year: '', students: [] }) {
+            const container = document.getElementById('admin-biodata-container');
+            const yearGroupDiv = document.createElement('div');
+            yearGroupDiv.className = 'year-group p-4 border-2 border-dashed rounded-lg space-y-4 relative';
+
+            yearGroupDiv.innerHTML = `
+                <button type="button" class="delete-year-group-btn absolute -top-3 -right-3 bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center text-xs font-bold">&times;</button>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tahun Ajaran</label>
+                    <input type="text" class="year-input mt-1 w-full p-2 border rounded-md" placeholder="Contoh: 2024/2025" value="${group.year}">
+                </div>
+                <div class="students-container space-y-3">
+                    <!-- Student inputs will be injected here -->
+                </div>
+                <button type="button" class="add-student-btn mt-2 text-sm bg-blue-500 text-white px-3 py-1 rounded-md hover:bg-blue-600 transition">+ Tambah Siswa</button>
+            `;
+
+            const studentsContainer = yearGroupDiv.querySelector('.students-container');
+            if (group.students && group.students.length > 0) { // Pastikan array students ada
+                group.students.forEach(student => createStudentInput(studentsContainer, student));
+            } else {
+                createStudentInput(studentsContainer); // Tambahkan satu bidang siswa kosong
+            }
+
+            yearGroupDiv.querySelector('.add-student-btn').addEventListener('click', () => createStudentInput(studentsContainer));
+            yearGroupDiv.querySelector('.delete-year-group-btn').addEventListener('click', () => yearGroupDiv.remove());
+            
+            container.appendChild(yearGroupDiv);
+        }
+
+        function createStudentInput(container, student = { name: '', photoUrl: '', info: '' }) {
+            const studentGroupDiv = document.createElement('div');
+            studentGroupDiv.className = 'student-group image-upload-group p-3 bg-gray-100 rounded-md space-y-2 relative';
+            
+            studentGroupDiv.innerHTML = `
+                <button type="button" class="delete-student-btn absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">&times;</button>
+                <div class="flex items-center space-x-2">
+                    <input type="text" class="student-photo-input image-url-input w-full p-2 border rounded-md" placeholder="URL Foto Siswa" value="${student.photoUrl}">
+                    <input type="file" class="hidden file-input" accept="image/*">
+                    <button type="button" class="upload-btn bg-emerald-500 text-white px-3 py-2 rounded-md hover:bg-emerald-600 transition text-sm whitespace-nowrap">Unggah</button>
+                </div>
+                <input type="text" class="student-name-input w-full p-2 border rounded-md" placeholder="Nama Siswa" value="${student.name}">
+                <input type="text" class="student-info-input w-full p-2 border rounded-md" placeholder="Keterangan (misal: Juara 1 Lomba...)" value="${student.info}">
+            `;
+
+            studentGroupDiv.querySelector('.delete-student-btn').addEventListener('click', () => studentGroupDiv.remove());
+            container.appendChild(studentGroupDiv);
+        }
+
+        // --- Program Video Modal Logic ---
+        function openProgramVideosModal(programTitle, programSchedule) {
+            programVideoModalTitle.textContent = `Jadwal Belajar: ${programTitle}`;
+            programVideoGrid.innerHTML = ''; // Clear previous videos
+            programVideoDayTabsContainer.innerHTML = ''; // Clear day tabs
+            programVideoWeekTabsContainer.innerHTML = ''; // Clear week tabs
+
+            // Urutkan hari dan minggu untuk tampilan yang konsisten
+            const sortedDays = sortDays(programSchedule);
+            
+            if (sortedDays.length === 0) {
+                programVideoEmptyMessage.classList.remove('hidden');
+                programVideoDayTabsContainer.classList.add('hidden');
+                programVideoWeekTabsContainer.classList.add('hidden');
+                return;
+            } else {
+                programVideoEmptyMessage.classList.add('hidden');
+                programVideoDayTabsContainer.classList.remove('hidden');
+            }
+
+            let activeDay = sortedDays[0]; // Setel hari pertama sebagai aktif secara default
+            let activeWeek = '';
+
+            function renderVideos(day, week) {
+                programVideoGrid.innerHTML = '';
+                const videos = programSchedule[day]?.[week] || [];
+                if (videos.length === 0) {
+                    programVideoEmptyMessage.classList.remove('hidden');
+                } else {
+                    programVideoEmptyMessage.classList.add('hidden');
+                    videos.forEach(video => {
+                        const validVideoId = getYouTubeVideoId(video.videoId); // Ensure it's just the ID
+                        if (validVideoId) {
+                            const videoCard = document.createElement('div');
+                            videoCard.className = 'video-card';
+                            videoCard.innerHTML = `
+                                <iframe src="https://www.youtube.com/embed/${validVideoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                <div class="video-card-title">${programTitle} - ${day} ${week}</div>
+                                ${video.description ? `<p class="text-gray-600 text-sm p-2">${video.description}</p>` : ''}
+                            `;
+                            programVideoGrid.appendChild(videoCard);
+                        }
+                    });
+                }
+            }
+
+            function renderWeekTabs(day) {
+                programVideoWeekTabsContainer.innerHTML = '';
+                const weeks = sortWeeks(programSchedule[day] || {}); // Urutkan minggu
+                
+                if (weeks.length === 0) {
+                    programVideoWeekTabsContainer.classList.add('hidden');
+                    programVideoEmptyMessage.classList.remove('hidden');
+                    return;
+                } else {
+                    programVideoWeekTabsContainer.classList.remove('hidden');
+                }
+
+                // Jika activeWeek tidak valid atau tidak ada, set ke minggu pertama
+                if (!activeWeek || !weeks.includes(activeWeek)) {
+                    activeWeek = weeks[0];
+                }
+
+                weeks.forEach(week => {
+                    const weekTab = document.createElement('button');
+                    weekTab.className = `px-4 py-2 rounded-full text-sm font-semibold ${activeWeek === week ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`;
+                    weekTab.textContent = week;
+                    weekTab.addEventListener('click', () => {
+                        activeWeek = week;
+                        renderWeekTabs(day); // Re-render to update active state
+                        renderVideos(day, week);
+                    });
+                    programVideoWeekTabsContainer.appendChild(weekTab);
+                });
+
+                renderVideos(day, activeWeek); // Render video untuk minggu yang aktif
+            }
+
+            function renderDayTabs() {
+                 programVideoDayTabsContainer.innerHTML = ''; // Clear existing tabs
+                 sortedDays.forEach(day => { // Gunakan hari yang sudah diurutkan
+                    const dayTab = document.createElement('button');
+                    dayTab.className = `px-4 py-2 rounded-full text-sm font-semibold ${activeDay === day ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`;
+                    dayTab.textContent = day;
+                    dayTab.addEventListener('click', () => {
+                        activeDay = day;
+                        activeWeek = ''; // Reset active week when day changes
+                        renderDayTabs(); // Re-render to update active state
+                        renderWeekTabs(day);
+                    });
+                    programVideoDayTabsContainer.appendChild(dayTab);
+                });
+            }
+
+            // Inisialisasi tampilan awal
+            renderDayTabs();
+            renderWeekTabs(activeDay);
+
+            programVideoModal.classList.remove('hidden');
+        }
+
+        function closeProgramVideosModal() {
+            programVideoModal.classList.add('hidden');
+            // Clear all dynamically added elements within the modal
+            programVideoModalTitle.textContent = '';
+            programVideoDayTabsContainer.innerHTML = '';
+            programVideoWeekTabsContainer.innerHTML = '';
+            programVideoGrid.innerHTML = '';
+            programVideoEmptyMessage.classList.add('hidden');
+            programVideoDayTabsContainer.classList.add('hidden'); 
+            programVideoWeekTabsContainer.classList.add('hidden'); 
+        }
+
+        programVideoModalCloseBtn.addEventListener('click', closeProgramVideosModal);
+        programVideoModalBg.addEventListener('click', closeProgramVideosModal);
+
+
+        // --- INITIALIZATION ON PAGE LOAD ---
+        function initializePage() {
+            try {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    offset: 50,
+                });
+            } catch (e) {
+                console.error("AOS Initialization failed:", e);
+            }
+
+            // Inisialisasi Firebase
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Atur contentDocRef dan registrationsCollectionRef SETELAH db diinisialisasi
+                contentDocRef = doc(db, `artifacts/${appId}/public/data/content`, "main");
+                registrationsCollectionRef = collection(db, `artifacts/${appId}/public/data/registrations`);
+
+                // Lakukan upaya masuk awal (token kustom atau anonim)
+                (async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                            console.log("Signed in with custom token.");
+                        } else {
+                            await signInAnonymously(auth);
+                            console.log("Signed in anonymously (no custom token or local dev).");
+                        }
+                    } catch (e) {
+                        console.error("Error during initial sign-in (custom token or anonymous fallback):", e);
+                        // Meskipun upaya masuk awal gagal, onAuthStateChanged akan tetap terpicu dengan user null.
+                        // UI kemudian akan memuat konten publik default.
+                        showNotification("Gagal masuk. Periksa koneksi atau konfigurasi Firebase.", true);
+                    }
+                })();
+
+
+                // Atur listener status otentikasi
+                onAuthStateChanged(auth, async (user) => {
+                    isAuthReady = true; // Tandai otentikasi siap
+                    if (user) {
+                        if (user.uid === ADMIN_UID) {
+                            console.log("Admin logged in:", user.email || user.uid);
+                            showAdminUI(); // Tampilkan UI admin jika admin login
+                            listenForRegistrations(); // Mulai mendengarkan pendaftaran hanya untuk admin
+                        } else {
+                            console.log("User signed in (non-admin/anonymous):", user.uid);
+                            // Sembunyikan tombol admin toggle jika user biasa login
+                            adminPanelToggle.classList.add('hidden'); 
+                            adminPanelBackdrop.classList.add('hidden'); // Sembunyikan backdrop juga
+                        }
+                    } else {
+                        console.log("No user signed in (after initial attempt).");
+                        // Sembunyikan tombol admin toggle jika tidak ada user login
+                        adminPanelToggle.classList.add('hidden');
+                        adminPanelBackdrop.classList.add('hidden'); // Sembunyikan backdrop juga
+                    }
+                    // Selalu muat konten setelah status otentikasi ditentukan, terlepas dari jenis pengguna
+                    loadContent(); // Muat konten (akan menggunakan default jika tidak ada izin tulis)
+                    // Setelah auth state ditentukan dan konten dimuat, tampilkan body
+                    document.body.style.opacity = 1;
+                });
+
+            } catch (e) {
+                console.error("Firebase initialization failed:", e);
+                showNotification("Gagal terhubung ke server Firebase. Periksa konfigurasi Anda.", true);
+                // Tetap tampilkan body meskipun ada error Firebase, agar halaman tidak kosong
+                document.body.style.opacity = 1;
+            }
+
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
+            for (let link of mobileMenuLinks) {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            // Shortcut keyboard untuk desktop
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.altKey && e.key === 'a') {
+                    loginModal.classList.remove('hidden');
+                }
+            });
+
+            // Gestur ketuk rahasia untuk mobile, dipindahkan ke logo utama
+            let tapCount = 0;
+            let tapTimer;
+            mainLogo.addEventListener('click', () => { // Event listener dipindahkan ke main-logo
+                tapCount++;
+                clearTimeout(tapTimer); // Hapus timer sebelumnya pada setiap ketukan
+                tapTimer = setTimeout(() => {
+                    tapCount = 0; // Reset hitungan ketukan jika 2 detik berlalu tanpa ketukan
+                }, 2000); 
+                
+                if (tapCount >= 7) {
+                    loginModal.classList.remove('hidden');
+                    tapCount = 0; // Reset hitungan ketukan setelah menampilkan modal
+                    clearTimeout(tapTimer); // Hapus timer segera
+                }
+            });
+            
+            // Delegasikan event listener untuk tombol upload dinamis
+            document.getElementById('admin-panel-content-wrapper').addEventListener('click', function(event) {
+                if (event.target && event.target.classList.contains('upload-btn')) {
+                    const group = event.target.closest('.image-upload-group');
+                    if (group) {
+                        group.querySelector('.file-input').click();
+                    }
+                }
+            });
+            document.getElementById('admin-panel-content-wrapper').addEventListener('change', function(event) {
+                if (event.target && event.target.classList.contains('file-input')) {
+                    handleImageUpload(event);
+                }
+            });
+
+            // Event modal penampil gambar
+            window.openImageViewer = function(imageUrl) {
+                if (!imageUrl) return;
+                imageViewerContent.src = imageUrl;
+                imageViewerModal.classList.remove('hidden');
+            }
+            imageViewerClose.addEventListener('click', () => imageViewerModal.classList.add('hidden'));
+            imageViewerModal.addEventListener('click', (e) => {
+                if (e.target === imageViewerModal) {
+                    imageViewerModal.classList.add('hidden');
+                }
+            });
+        }
+
+        initializePage();
+
+    </script>
+</body>
+</html>
